@@ -31,14 +31,19 @@ test-backend:
 
 build-frontend:
   stage: build
-  image: node:18
+  image: node:24.15.0
+  cache:
+    key: "${CI_COMMIT_REF_SLUG}"
+    paths:
+      - frontend/node_modules/
   script:
     - cd frontend
-    - npm ci --silent
-    - npm run build --if-present
+    - npm ci --no-audit --no-fund --silent
+    - npm run build --if-present --silent
   artifacts:
     paths:
       - frontend/dist/
+    expire_in: 1 day
 
 deploy-to-test:
   stage: deploy
