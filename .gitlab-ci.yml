@@ -1,0 +1,50 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  NODE_ENV: "production"
+
+cache:
+  paths:
+    - frontend/node_modules/
+
+build-backend:
+  stage: build
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - cd backend
+    - dotnet restore
+    - dotnet build --configuration Release
+  artifacts:
+    paths:
+      - backend/bin/
+
+test-backend:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - cd backend
+    - dotnet test --no-build --verbosity normal
+
+build-frontend:
+  stage: build
+  image: node:18
+  script:
+    - cd frontend
+    - npm ci --silent
+    - npm run build --if-present
+  artifacts:
+    paths:
+      - frontend/dist/
+
+deploy-to-test:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Manual deploy step placeholder — configure your deploy commands"
+  when: manual
+  only:
+    - main
