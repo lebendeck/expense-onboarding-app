@@ -1,5 +1,14 @@
 # expense-onboarding-app
 
+## Table of Contents
+
+- [Status](#status)
+- [Quick start](#quick-start)
+- [Repository layout](#repository-layout)
+- [Specs](#specs)
+- [Docs - ROADMAP](docs/ROADMAP.md)
+
+
 A full-stack onboarding and expense tracking app using Angular, ASP.NET Core, and Azure-ready CI/CD.
 
 ## Status
