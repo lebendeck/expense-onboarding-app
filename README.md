@@ -1,5 +1,28 @@
 # expense-onboarding-app
-Personal onboarding and expense management application supporting user registration, JWT authentication, expense CRUD, dashboard analytics, and automated TEST/PROD deployment workflows.
+
+A full-stack onboarding and expense tracking app using Angular, ASP.NET Core, and Azure-ready CI/CD.
+
+## Status
+
+- Basic repository layout initialized
+- Architecture blueprint imported
+- Next step: add `/backend` and `/frontend` projects
+
+## Quick start
+
+1. Clone the repo.
+2. Create the Angular app in `/frontend`.
+3. Create the ASP.NET Core API in `/backend`.
+4. Update workflow paths for your actual solution and project names.
+5. Push to `develop` to run TEST pipeline.
+
+## Repository layout
+
+- `/backend` - backend API code
+- `/frontend` - Angular frontend code
+- `/.github` - CI/CD workflows and templates
+- `README.md` - project summary and specification
+- `docs/specs/` - project specifications (enhanced_onboarding_expense_app_spec_final.md)
 
 # Enhanced System Context & Architecture Blueprint: Onboarding & Expense Tracker App
 
